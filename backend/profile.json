@@ -1,0 +1,209 @@
+{
+  "chapter": 22,
+  "title": "Smart City Service Federation",
+  "concept": "Enterprise MCP Gateway, Broker and Federation Architecture",
+  "domain": "Smart City",
+  "policy": "Gateway must preserve end-user identity context, enforce routing policy and avoid becoming an unbounded privilege bridge.",
+  "entities": [
+    "Department",
+    "service registration",
+    "route policy",
+    "tenant",
+    "usage record"
+  ],
+  "capabilities": [
+    {
+      "name": "service_federation",
+      "description": "Preview routing through a fixed allowlist of approved synthetic city services while retaining the caller workspace.",
+      "server": "primary",
+      "output_model": "ServiceFederationResult",
+      "parameter_schema": {"type": "object", "properties": {"route": {"type": "string", "default": "public-service", "enum": ["public-service", "restricted-admin"]}}, "additionalProperties": false},
+      "example_parameters": {"route": "public-service"}
+    },
+    {
+      "name": "policy_based_routing",
+      "description": "Check the fixed city.service.read scope and approved route without accepting caller-supplied authority expansion.",
+      "server": "reference",
+      "output_model": "PolicyRoutingResult",
+      "parameter_schema": {"type": "object", "properties": {"route": {"type": "string", "default": "public-service", "enum": ["public-service", "restricted-admin"]}, "scope": {"type": "string", "default": "city.service.read", "maxLength": 128}}, "additionalProperties": false},
+      "example_parameters": {"route": "public-service", "scope": "city.service.read"}
+    },
+    {
+      "name": "catalogue_aggregation",
+      "description": "Aggregate approved service registrations only; do not reveal unapproved department targets.",
+      "server": "primary",
+      "output_model": "CatalogueResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "health_and_usage_reporting",
+      "description": "Return bounded synthetic broker health and aggregate registry counts for the selected tenant.",
+      "server": "reference",
+      "output_model": "HealthUsageResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    }
+  ],
+  "servers": [
+    "primary",
+    "reference"
+  ],
+  "read_only": false,
+  "workflow": "federation-review",
+  "records": [
+    {
+      "id": "68d3f1da-304c-4be5-97e1-efac0db2f919",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Department / synthetic alpha",
+      "kind": "Department",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "public-works"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "security"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1b01818d-2c0f-41fa-9141-b1ccf6c0f88a",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Department / synthetic beta",
+      "kind": "Department",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "public-works"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "security"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4707dd91-69b1-4f73-9c72-6c30488e2523",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Department / synthetic alpha",
+      "kind": "Department",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "public-works"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "security"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3cc5e185-8c69-45bc-a565-b7b4a8bfd6f9",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Department / synthetic beta",
+      "kind": "Department",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "public-works"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "security"
+          }
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "route": "public-service",
+    "scope": "city.service.read"
+  },
+  "denied_parameters": {
+    "route": "restricted-admin"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "route": {
+        "type": "string",
+        "default": "public-service",
+        "enum": ["public-service", "restricted-admin"]
+      },
+      "scope": {
+        "type": "string",
+        "default": "city.service.read",
+        "maxLength": 128
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "department": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "approved",
+            "department"
+          ]
+        }
+      }
+    },
+    "required": [
+      "routes"
+    ]
+  },
+  "ui_port": 5195,
+  "api_port": 8022,
+  "accent": "#365f88",
+  "personas": [
+    "City operations analyst",
+    "department service owner",
+    "gateway administrator"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

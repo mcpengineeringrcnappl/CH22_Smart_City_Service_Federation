@@ -1,0 +1,15 @@
+
+> mcp-ch22-smart-city-service-federation@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-9LLINO
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 78ms
+ ✓ src/learning.test.tsx (10 tests) 233ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  03:23:59
+   Duration  749ms (environment 39%, tests 26%, transform 14%, setup 11%, import 10%)
+

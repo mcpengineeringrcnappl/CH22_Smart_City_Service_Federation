@@ -1,0 +1,17 @@
+{
+  "chapter": 22,
+  "directory": "CH22_Smart_City_Service_Federation",
+  "title": "Smart City Service Federation",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 33,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 19,
+  "screenshots": 18,
+  "verified_at": "2026-11-11T03:25:32.555Z",
+  "duration_seconds": 96,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}
